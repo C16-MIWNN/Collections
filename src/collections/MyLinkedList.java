@@ -4,41 +4,67 @@ package collections;
  * @author Vincent Velthuizen
  * Purpose for the class
  */
-public class MyLinkedList implements MyList {
+public class MyLinkedList<E> implements MyList<E> {
 
-    private Node head;
+    private Node<E> head;
 
     @Override
-    public void add(int number) {
-        Node newNode = new Node(number);
+    public void add(E number) {
+        Node<E> newNode = new Node<>(number);
         newNode.setNextNode(head);
         head = newNode;
     }
 
     @Override
-    public int get(int index) {
-        // TODO
-        return 0;
+    public E get(int index) {
+        if (index < 0) {
+            throw new IndexOutOfBoundsException(index + " is out of bounds for this list.");
+        }
+
+        Node<E> currentNode = head;
+        int remainingSteps = index;
+
+        while (remainingSteps > 0 && currentNode.nextNode != null) {
+            currentNode = currentNode.nextNode;
+            remainingSteps--;
+        }
+
+        if (remainingSteps <= 0) {
+            return currentNode.element;
+        } else {
+            throw new IndexOutOfBoundsException(index + " is out of bounds for this list.");
+        }
     }
 
     @Override
     public int size() {
-        // TODO
-        return 0;
+        if (head == null) {
+            return 0;
+        }
+
+        int count = 0;
+        Node currentNode = head;
+
+        while (currentNode.nextNode != null) {
+            currentNode = currentNode.nextNode;
+            count++;
+        }
+
+        return count;
     }
 
     @Override
-    public int remove(int index) {
+    public E remove(int index) {
         // TODO
-        return 0;
+        return null;
     }
 
-    private class Node {
-        private int number;
+    private class Node<E> {
+        private E element;
         private Node nextNode;
 
-        public Node(int number) {
-            this.number = number;
+        public Node(E element) {
+            this.element = element;
         }
 
         public void setNextNode(Node nextNode) {

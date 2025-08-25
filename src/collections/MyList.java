@@ -4,13 +4,13 @@ package collections;
  * @author Vincent Velthuizen
  * Purpose for the class
  */
-public interface MyList {
+public interface MyList<E> {
 
-    void add(int number);
+    void add(E number);
 
-    int get(int index);
+    E get(int index);
 
     int size();
 
-    int remove(int index);
+    E remove(int index);
 }

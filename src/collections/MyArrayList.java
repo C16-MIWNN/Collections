@@ -4,13 +4,13 @@ package collections;
  * @author Vincent Velthuizen
  * Purpose for the class
  */
-public class MyArrayList implements MyList {
+public class MyArrayList<E> implements MyList<E> {
     private static final int DEFAULT_SIZE = 10;
-    private int[] array;
+    private E[] array;
     private int size;
 
     public MyArrayList(int size) {
-        array = new int[size];
+        array = (E[]) new Object[size];
         size = 0;
     }
 
@@ -20,7 +20,7 @@ public class MyArrayList implements MyList {
 
 
     @Override
-    public void add(int number) {
+    public void add(E number) {
         if (size >= array.length) {
             grow();
         }
@@ -30,7 +30,7 @@ public class MyArrayList implements MyList {
     }
 
     private void grow() {
-        int[] newArray = new int[array.length * 2];
+        E[] newArray = (E[]) new Object[array.length * 2];
         for (int index = 0; index < array.length; index++) {
             newArray[index] = array[index];
         }
@@ -38,7 +38,7 @@ public class MyArrayList implements MyList {
     }
 
     @Override
-    public int get(int index) {
+    public E get(int index) {
         checkBounds(index);
 
         return array[index];
@@ -58,17 +58,17 @@ public class MyArrayList implements MyList {
     }
 
     @Override
-    public int remove(int index) {
+    public E remove(int index) {
         checkBounds(index);
-        int value = array[index];
+        E element = array[index];
 
         for (int i = index; i < size - 1; i++) {
             array[i] = array[i + 1];
         }
 
         size--;
-        array[size] = 0;
+        array[size] = null;
 
-        return value;
+        return element;
     }
 }

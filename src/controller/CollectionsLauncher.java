@@ -5,6 +5,7 @@ import collections.MyArrayList;
 import collections.MyList;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  * @author Vincent Velthuizen
@@ -13,12 +14,12 @@ import java.util.ArrayList;
 public class CollectionsLauncher {
 
     public static void main(String[] args) {
-        MyList list = new MyArrayList();
+        MyList<Double> list = new MyArrayList<>();
 
-        list.add(0);
-        list.add(1);
-        list.add(2);
-        list.add(3);
+        list.add(0.0);
+        list.add(1.5);
+        list.add(2d);
+        list.add(3d);
 
         System.out.println(list.get(3));
 
